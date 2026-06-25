@@ -1,5 +1,11 @@
-сделай мне сайт регистрации, логина, главная страница(пустая без серверов и тд) для сайта-месенджера, чтобы никто не смог взломать сайт, базы данных а еще нужна капча от клоудфлейр
+<?php
+require_once __DIR__ . '/includes/session.php';
 
-сделай вначале мне структуру дабы удобнее было
+$session = new SecureSession();
 
-нужно сделать: логин: ссылка/login, регистрация: ссылка/register, мессенджер: ссылка/messenger
+if ($session->isLoggedIn()) {
+    header('Location: /messenger/');
+} else {
+    header('Location: /auth/login.php');
+}
+exit;
